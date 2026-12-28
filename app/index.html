@@ -47,23 +47,24 @@ if(crm||pad){demo([[bar("",hit("share")),"Tap the Share button","Share",1]].conc
 else if(ver>=27){demo([[bar(hit("menu"),"",'<span class="o"></span>'),"Tap the three lines","Three lines"],sh,vm].concat(end));point("28.5%")}
 else if(ver===26){demo([[bar("","",hit("more")),"Tap the three dots","Three dots"],sh,vm].concat(end));point("88%")}
 else{demo([[bar("",hit("share")),"Tap the Share button","Share"]].concat(end));point("50%")}}
-function later(h){$("h").textContent=h;$("s").textContent="Open your project and sign in. Your phone can add the app from there.";show(["done"]);$("web").style.display="none"}
+function later(h){if(and){menu();return}$("h").textContent=h;$("s").textContent="Open your project and sign in. Your phone can add the app from there.";show(["done"]);$("web").style.display="none"}
 function menu(){$("hero")&&$("hero").remove();demo([[bar("",hit("dots")),"Tap the three dots","Three dots",1],[rows("add","Install app"),"Tap Install and create shortcut, or Add to Home screen","Install and create shortcut"],[add("Install"),"Tap Install","Install"]])}
 function show(v){document.querySelectorAll("[data-v]").forEach(function(e){e.style.display=v.indexOf(e.dataset.v)>=0?"block":""})}
 function done(h,s){ev=null;clearTimeout(T);$("h").textContent=h;$("s").textContent=s;show([])}
 if(app){log("standalone");location.replace("/hv-reset/");return}
 log("page");
+if(and||ios){$("web").style.display="none";document.querySelector("[data-v=done] a").style.display="none"}
 if(inn){show(["wv"]);log("webview");$("out").onclick=function(){log("escape")};if(ios){$("ot").textContent="Open in Safari";$("out").href="x-safari-https://"+L;$("on").textContent="If nothing happens, copy the link and open it in Safari."}else $("out").href="intent://"+L+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent("https://"+L)+";end"}
 else if(ios){$("s").textContent="Follow the picture. Only once.";iphone();log("guide");$("d").addEventListener("click",function(){log("guide_tap")})}
 else if(and)show(["ask"]);
 else show(["pc"]);
 $("web").onclick=function(){log("go")};document.querySelector("[data-v=done] a").onclick=function(){log("go")};
 $("cp").onclick=function(){var b=this;navigator.clipboard.writeText("https://"+L).then(function(){b.textContent="Link copied"},function(){b.textContent="https://"+L})};
-addEventListener("beforeinstallprompt",function(e){e.preventDefault();if(ios||inn)return;ev=e;clearInterval(timer);if(and){$("h").textContent="Get the HV Reset app";$("s").textContent="Your day, one task at a time.";$("web").style.display=""}show(and?["ask"]:["ask","pc"]);var g=$("go");g.setAttribute("aria-busy","false");clearTimeout(T);if(want){g.lastChild.textContent="Ready. Tap to install";$("w").textContent=""}});
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();if(ios||inn)return;ev=e;clearInterval(timer);if(and){$("h").textContent="Get the HV Reset app";$("s").textContent="Your day, one task at a time.";}show(and?["ask"]:["ask","pc"]);var g=$("go");g.setAttribute("aria-busy","false");clearTimeout(T);if(want){g.style.backgroundImage="";g.lastChild.textContent="Install now";$("w").textContent="Ready. Tap the button."}});
 addEventListener("appinstalled",function(){log("installed");done("HV Reset is installed","Open it from the new icon on your home screen and sign in once.");$("web").style.display="none"});
 document.body.addEventListener("click",function(e){if(ev&&and&&!e.target.closest("a,button"))$("go").click()});
 $("go").onclick=function(){log("click");if(ev){var e=ev;ev=null;e.prompt();e.userChoice.then(function(r){log(r.outcome==="accepted"?"accepted":"dismissed");if(r.outcome==="accepted")$("w").textContent="Installing. Look on your home screen.";else later("No problem")},function(){later("No problem")});return}
 if(!("onbeforeinstallprompt" in window)){log("noprompt");menu();return}
-want=true;this.setAttribute("aria-busy","true");var g=this,t=g.lastChild,left=Math.max(8,32-Math.round(performance.now()/1000));$("w").textContent="Chrome needs about 30 seconds on a new app. Or tap ⋮ at the top, then “Install and create shortcut”, then “Install”.";clearInterval(T);function tick(){t.textContent="Getting ready… "+left+"s";if(left--<=0){clearInterval(T);g.setAttribute("aria-busy","false");$("w").textContent="";log("noprompt");menu()}}tick();T=setInterval(tick,1000)};
+want=true;this.setAttribute("aria-busy","true");var g=this,t=g.lastChild,from=performance.now(),span=Math.max(8000,32000-from);$("w").textContent="Keep this screen open. The Install button comes in about 30 seconds.";clearInterval(T);function tick(){var p=Math.min(100,Math.floor((performance.now()-from)/span*100));t.textContent="Getting your app ready… "+p+"%";g.style.backgroundImage="linear-gradient(90deg,transparent "+p+"%,rgba(255,255,255,.34) "+p+"%)";if(p>=100){clearInterval(T);g.setAttribute("aria-busy","false");g.style.backgroundImage="";$("w").textContent="";log("noprompt");menu();$("s").textContent="Already installed? Open it from your home screen. If not, follow the picture."}}tick();T=setInterval(tick,250)};
 if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(l){if(l.length&&and){done("You already have the app","Look for the HV Reset icon on your home screen.");show(["done"]);$("web").style.display="none"}}).catch(function(){});
 })()</script></body></html>
